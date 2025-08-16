@@ -1,0 +1,9 @@
+<div class="card">
+  <h2>Inventario por Producto</h2>
+  <div *ngFor="let product of products" class="product-card">
+    <h3>{{ product.name }} ({{ getCategoryName(product.categoryId) }})</h3>
+    <app-inventory-item [stockItems]="getStockByProduct(product.id)"></app-inventory-item>
+  </div>
+  <hr />
+  <p><strong>Stock total en todas las sucursales:</strong> {{ totalStock }}</p>
+</div>

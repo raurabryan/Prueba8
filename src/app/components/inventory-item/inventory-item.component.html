@@ -1,0 +1,24 @@
+<h2>Inventario por Sucursal</h2>
+
+<table border="1" width="100%">
+  <thead>
+    <tr>
+      <th>Sucursal</th>
+      <th>Stock</th>
+      <th>Disponible</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of stockItems">
+      <td>{{ item.branch }}</td>
+      <td>{{ item.stock }}</td>
+      <td>
+        <span [ngStyle]="{color: item.stock > 0 ? 'green' : 'red'}">
+          {{ item.stock > 0 ? 'Sí' : 'No' }}
+        </span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Total de stock en todas las sucursales: {{ stockTotal }}</h3>
